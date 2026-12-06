@@ -8,6 +8,7 @@ fully deterministic: the same run always writes the same bytes.
 """
 
 import math
+import os
 import struct
 import zlib
 
@@ -395,8 +396,11 @@ def build():
 
 def main():
     cv = build()
-    cv.save("news-image-20261206.png")
-    print("wrote news-image-20261206.png 1024x1024")
+    outdir = os.environ.get("MAKEFUN_OUTPUT_DIR", "out")
+    os.makedirs(outdir, exist_ok=True)
+    path = os.path.join(outdir, "entry.png")
+    cv.save(path)
+    print("wrote %s 1024x1024" % path)
 
 
 if __name__ == "__main__":
